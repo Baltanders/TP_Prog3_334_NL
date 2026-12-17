@@ -1,4 +1,4 @@
-import { Encuesta, Venta } from "../models/product.models.js";
+import { Encuesta, Venta } from "../models/index.js";
 import { borrarArchivoSubido, rutaPublica } from "../middlewares/middlewares.js";
 
 // POST /api/surveys   (multipart, imagen opcional) - se guarda con la fecha actual del servidor

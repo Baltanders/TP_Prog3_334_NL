@@ -1,5 +1,5 @@
 import fs from "fs";
-import { Producto } from "../models/product.models.js";
+import { Producto } from "../models/index.js";
 import { join, __dirname } from "../utils/index.js";
 import { borrarArchivoSubido, rutaPublica } from "../middlewares/middlewares.js";
 

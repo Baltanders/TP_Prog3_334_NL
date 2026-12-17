@@ -1,5 +1,5 @@
 import bcrypt from "bcrypt";
-import { Usuario } from "../models/product.models.js";
+import { Usuario } from "../models/index.js";
 
 // POST /api/users   body { nombre, email, password }
 // El primer administrador se crea sin sesión. Si ya hay alguno, hace falta estar logueado.

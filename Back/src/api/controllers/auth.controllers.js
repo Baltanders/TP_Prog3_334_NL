@@ -1,5 +1,5 @@
 import bcrypt from "bcrypt";
-import { Usuario, LogLogin } from "../models/product.models.js";
+import { Usuario, LogLogin } from "../models/index.js";
 
 const renderLogin = (res, extra = {}, status = 200) => res.status(status).render("login", {
     title: "Login",

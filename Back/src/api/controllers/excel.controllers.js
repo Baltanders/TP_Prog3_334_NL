@@ -1,6 +1,6 @@
 // Descargas en Excel del back office (ventas y encuestas) con exceljs.
 import ExcelJS from "exceljs";
-import { Encuesta } from "../models/product.models.js";
+import { Encuesta } from "../models/index.js";
 import { buscarVentasConProductos, formatearVenta } from "./venta.controllers.js";
 import { NOMBRES_CATEGORIA } from "../config/constantes.js";
 

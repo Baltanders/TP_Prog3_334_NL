@@ -1,4 +1,4 @@
-import { Producto } from "../models/product.models.js";
+import { Producto } from "../models/index.js";
 import { CATEGORIAS, NOMBRES_CATEGORIA } from "../config/constantes.js";
 import {
     topProductosVendidos, topVentasCaras, ultimosLogins, ventasPorCategoria, ventasPorDia, resumenEncuestas

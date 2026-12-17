@@ -1,6 +1,6 @@
 // Consultas de la pantalla Registros (requisito de final), hechas con Sequelize.
 import { fn, col, literal } from "sequelize";
-import { Producto, Venta, VentaProducto, Encuesta, LogLogin } from "../models/product.models.js";
+import { Producto, Venta, VentaProducto, Encuesta, LogLogin } from "../models/index.js";
 import { NOMBRES_CATEGORIA } from "../config/constantes.js";
 
 const redondear = n => Math.round(Number(n || 0) * 100) / 100;

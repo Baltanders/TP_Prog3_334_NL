@@ -1,4 +1,4 @@
-import { sequelize, Producto, Venta } from "../models/product.models.js";
+import { sequelize, Producto, Venta } from "../models/index.js";
 
 // POST /api/sales   body { cliente, items: [{ id, cantidad }] }
 // El total se calcula acá con los precios de la BD, no con lo que manda el front.

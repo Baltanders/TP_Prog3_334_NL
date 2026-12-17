@@ -3,7 +3,7 @@
 //   npm run seed:reset   -> BORRA todas las tablas y las vuelve a crear con los datos de ejemplo
 import bcrypt from "bcrypt";
 import sequelize, { iniciarBase } from "./db.js";
-import { Producto, Usuario } from "../models/product.models.js";
+import { Producto, Usuario } from "../models/index.js";
 import enviroment from "../config/enviroment.js";
 
 const H = "/img/productos/herramienta.svg";

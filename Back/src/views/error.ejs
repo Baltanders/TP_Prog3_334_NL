@@ -1,0 +1,10 @@
+<%- include("partials/head.ejs") %>
+<% if (typeof usuario !== "undefined" && usuario) { %><%- include("partials/nav.ejs") %><% } %>
+
+<main>
+    <h2><%= title %></h2>
+    <p class="mensaje mensaje-error"><%= mensaje %></p>
+    <p><a href="/dashboard/index">Volver al dashboard</a></p>
+</main>
+
+<%- include("partials/footer.ejs") %>

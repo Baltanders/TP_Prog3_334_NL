@@ -1,0 +1,48 @@
+<%- include("partials/head.ejs") %>
+<%- include("partials/nav.ejs") %>
+
+<main>
+    <h2><%= about %></h2>
+
+    <!-- La misma pantalla sirve para alta y edición: si hay producto, el formulario viene completo -->
+    <form id="producto-form" class="form-alta form-producto" enctype="multipart/form-data"
+          data-id="<%= producto ? producto.id : "" %>">
+
+        <label for="nameProd">Nombre</label>
+        <input type="text" name="nombre" id="nameProd" minlength="2" maxlength="100"
+               value="<%= producto ? producto.nombre : "" %>" required>
+
+        <label for="categoryProd">Categoría</label>
+        <select name="categoria" id="categoryProd" required>
+            <% categorias.forEach(c => { %>
+                <option value="<%= c.id %>" <%= producto && producto.categoria === c.id ? "selected" : "" %>><%= c.nombre %></option>
+            <% }) %>
+        </select>
+
+        <label for="priceProd">Precio</label>
+        <input type="number" name="precio" id="priceProd" min="0.01" step="0.01"
+               value="<%= producto ? producto.precio : "" %>" required>
+
+        <label for="imageProd">
+            Imagen (JPG, PNG, WEBP o GIF, hasta 2 MB)<%= producto ? ". Si no elegís una, queda la actual" : "" %>
+        </label>
+        <input type="file" name="imagen" id="imageProd" accept="image/jpeg,image/png,image/webp,image/gif" <%= producto ? "" : "required" %>>
+        <img id="vista-previa" class="vista-previa" src="<%= producto ? producto.imagen : "" %>" alt="Vista previa de la imagen"
+             <%= producto ? "" : "hidden" %>>
+
+        <% if (producto) { %>
+            <p>Estado: <strong><%= producto.activo ? "Activo" : "Inactivo" %></strong> (se cambia desde el dashboard)</p>
+        <% } %>
+
+        <div class="acciones-form">
+            <a class="boton boton-secundario" href="/dashboard/index">Cancelar</a>
+            <input type="submit" value="<%= producto ? "Guardar cambios" : "Agregar" %>">
+        </div>
+    </form>
+
+    <div id="mensajes"></div>
+</main>
+
+<script src="/js/admin.js"></script>
+<script src="/js/producto-form.js"></script>
+<%- include("partials/footer.ejs") %>

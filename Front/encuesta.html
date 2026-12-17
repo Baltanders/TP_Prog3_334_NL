@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuesta | FerreAuto</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/tema.js"></script>
+    <script src="js/config.js" defer></script>
+    <script src="js/mock.js" defer></script>
+    <script src="js/common.js" defer></script>
+    <script src="js/encuesta.js" defer></script>
+</head>
+<body>
+    <header id="header"></header>
+
+    <main>
+        <section class="encuesta tarjeta">
+            <h1>¿Cómo fue tu experiencia?</h1>
+            <p class="ayuda">Tu opinión nos ayuda a mejorar. Los campos con * son obligatorios.</p>
+
+            <form id="form-encuesta" novalidate>
+                <div class="campo">
+                    <label for="opinion">Tu opinión *</label>
+                    <textarea id="opinion" name="opinion" maxlength="500" required></textarea>
+                    <p class="ayuda"><span id="contador-opinion">0</span>/500 caracteres, mínimo 10</p>
+                    <p class="error-campo" id="error-opinion" aria-live="polite"></p>
+                </div>
+
+                <div class="campo">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" autocomplete="email" maxlength="100" required>
+                    <p class="error-campo" id="error-email" aria-live="polite"></p>
+                </div>
+
+                <div class="campo">
+                    <label for="puntuacion">Puntuación del servicio: <span class="valor-slider" id="valor-puntuacion">5</span>/10 *</label>
+                    <input type="range" id="puntuacion" name="puntuacion" min="1" max="10" step="1" value="5">
+                    <p class="error-campo" id="error-puntuacion" aria-live="polite"></p>
+                </div>
+
+                <div class="campo">
+                    <label for="imagen">Foto de tu compra (opcional)</label>
+                    <input type="file" id="imagen" name="imagen" accept="image/png, image/jpeg, image/webp">
+                    <p class="ayuda">JPG, PNG o WEBP, hasta 2 MB.</p>
+                    <p class="error-campo" id="error-imagen" aria-live="polite"></p>
+                </div>
+
+                <div class="campo campo-check">
+                    <input type="checkbox" id="recomienda" name="recomienda" value="1">
+                    <label for="recomienda">Recomendaría este autoservicio</label>
+                </div>
+
+                <div class="campo campo-check">
+                    <input type="checkbox" id="acepta" name="acepta" value="1" required>
+                    <label for="acepta">Acepto que guarden mi opinión y mi email *</label>
+                </div>
+                <p class="error-campo" id="error-acepta" aria-live="polite"></p>
+
+                <div class="acciones">
+                    <button type="button" id="btn-omitir" class="btn-link">Omitir encuesta</button>
+                    <button type="submit" class="btn btn-primario" id="btn-enviar">Enviar encuesta</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer id="footer"></footer>
+</body>
+</html>

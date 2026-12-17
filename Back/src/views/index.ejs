@@ -1,27 +1,79 @@
 <%- include("partials/head.ejs") %>
 <%- include("partials/nav.ejs") %>
 
-    <main>
+<main>
+    <div class="titulo-dashboard">
+        <h2><%= about %></h2>
+        <div class="acciones-dashboard">
+            <a class="boton" href="/dashboard/productos/nuevo">+ Agregar producto</a>
+            <a class="boton boton-secundario" href="/api/sales/excel">Descargar ventas (Excel)</a>
+        </div>
+    </div>
+    <p class="resumen"><%= totales.activos %> activos · <%= totales.inactivos %> inactivos</p>
 
+    <div id="mensajes">
+        <% if (mensaje) { %><p class="mensaje mensaje-exito"><%= mensaje %></p><% } %>
+    </div>
+
+    <% porCategoria.forEach(categoria => { %>
         <section class="secccion-productos">
-            <h2> <%=  about %></h2>
-            <div id="contenedor-productos">
-                
-                <!-- Recibimos el array de productos directamente en la plantilla para iterarlo -->
+            <h3><%= categoria.nombre %> (<%= categoria.productos.length %>)</h3>
 
-                <% productosArray.forEach(producto => { %>
+            <% if (categoria.productos.length === 0) { %>
+                <p>No hay productos en esta categoría.</p>
+            <% } %>
 
-                    <div class="card-producto">
-                        <img src="<%= producto.image %>" alt="<%= producto.name %>">
-                        <h4><%= producto.name %></h4>
+            <div class="contenedor-productos">
+                <% categoria.productos.forEach(producto => { %>
+                    <article class="card-producto <%= producto.activo ? "" : "inactivo" %> <%= producto.id === idResaltado ? "resaltado" : "" %>"
+                             id="producto-<%= producto.id %>">
+                        <img src="<%= producto.imagen %>" alt="<%= producto.nombre %>">
+                        <h4><%= producto.nombre %></h4>
                         <p>Id: <%= producto.id %></p>
-                        <p>$<%= producto.price %></p>
-                    </div>
-
+                        <p>$<%= producto.precio.toLocaleString("es-AR") %></p>
+                        <p class="estado"><%= producto.activo ? "Activo" : "Inactivo" %></p>
+                        <div class="acciones-card">
+                            <a class="boton boton-chico" href="/dashboard/productos/<%= producto.id %>/editar">Editar</a>
+                            <button type="button" class="boton-chico <%= producto.activo ? "boton-peligro" : "" %>"
+                                    data-accion="estado" data-id="<%= producto.id %>"
+                                    data-nombre="<%= producto.nombre %>" data-activo="<%= producto.activo %>">
+                                <%= producto.activo ? "Eliminar" : "Activar" %>
+                            </button>
+                        </div>
+                    </article>
                 <% }) %>
-
             </div>
         </section>
-    </main>
+    <% }) %>
 
+    <details class="crear-admin">
+        <summary>Crear otro administrador</summary>
+        <form id="postUser-form" class="form-alta">
+            <label for="nameUser">Nombre</label>
+            <input type="text" name="nombre" id="nameUser" minlength="2" maxlength="100" required>
+
+            <label for="emailUser">Email</label>
+            <input type="email" name="email" id="emailUser" maxlength="150" required>
+
+            <label for="passwordUser">Contraseña</label>
+            <input type="password" name="password" id="passwordUser" minlength="6" maxlength="72" autocomplete="new-password" required>
+
+            <div><input type="submit" value="Crear usuario"></div>
+        </form>
+        <div id="mensaje-usuario"></div>
+    </details>
+</main>
+
+<!-- Modal de confirmación para eliminar (baja lógica) o activar -->
+<dialog id="modal-estado">
+    <h3 id="modal-titulo"></h3>
+    <p id="modal-texto"></p>
+    <div class="acciones-modal">
+        <button type="button" id="modal-cancelar" class="boton-secundario">Cancelar</button>
+        <button type="button" id="modal-confirmar">Confirmar</button>
+    </div>
+</dialog>
+
+<script src="/js/admin.js"></script>
+<script src="/js/dashboard.js"></script>
 <%- include("partials/footer.ejs") %>

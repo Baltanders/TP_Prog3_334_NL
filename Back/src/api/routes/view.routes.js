@@ -1,22 +1,15 @@
-
 import { Router } from "express";
-import { createView, deleteView, getView, indexView, updateView } from "../controllers/view.controllers.js";
-import { requireLogin } from "../middlewares/middlewares.js";
+import { requireLogin, validateIdVista } from "../middlewares/middlewares.js";
+import { indexView, createView, updateView, registrosView } from "../controllers/view.controllers.js";
+
 const router = Router();
 
-//Vistaprincipal
-router.get("/index", requireLogin, indexView);
+router.use(requireLogin); // todas las pantallas del back office piden sesión
 
-//Vista consulta producto
-router.get("/get", requireLogin, getView);
-
-//Vista crear producto
-router.get("/post", requireLogin, createView);
-
-//Vista modifica producto
-router.get("/put", requireLogin, updateView);
-
-//Vista eliminar producto
-router.get("/delete", requireLogin, deleteView);
+router.get("/", (req, res) => res.redirect("/dashboard/index"));
+router.get("/index", indexView);                                    // dashboard
+router.get("/productos/nuevo", createView);                         // alta
+router.get("/productos/:id/editar", validateIdVista, updateView);   // modificación
+router.get("/registros", registrosView);                            // registros (final)
 
 export default router;

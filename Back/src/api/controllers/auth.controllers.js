@@ -1,79 +1,53 @@
-
-import coneccion_db from "../database/db.js";
 import bcrypt from "bcrypt";
+import { Usuario, LogLogin } from "../models/product.models.js";
 
+const renderLogin = (res, extra = {}, status = 200) => res.status(status).render("login", {
+    title: "Login",
+    about: "Ingresá tu email y contraseña",
+    ...extra
+});
+
+// GET /login
 export const loginView = (req, res) => {
-    res.render("login",{
-        title: "Login",
-        about: "Ingresar email y password"
-    });
-}
+    if (req.session.user) return res.redirect("/dashboard/index");
+    renderLogin(res);
+};
 
-
-export const getUserAdmin = async (req, res) =>{
+// POST /login
+export const login = async (req, res) => {
+    const { email, password } = req.credenciales;
     try {
-        const {email, password} = req.body;
+        const usuario = await Usuario.scope("conPassword").findOne({ where: { email, es_admin: true } });
+        const ok = usuario ? await bcrypt.compare(password, usuario.password) : false;
 
-        if (!email, !password) {
-            return res.render("login",{
-                title: "Login",
-                about: "Ingresar email y password",
-                error: "Los campos son obligatorios"
-            });
-            
+        // Se registra cada intento en el log (los exitosos se ven en Registros).
+        await LogLogin.create({ email, exitoso: ok, ip: req.ip, usuario_id: usuario ? usuario.id : null });
+
+        if (!ok) {
+            // Mismo mensaje para email o contraseña incorrectos: no revela qué usuarios existen.
+            return renderLogin(res, { error: "Email o contraseña incorrectos", email }, 401);
         }
 
-        const sql = "SELECT * FROM usuarios WHERE email=?";
-        const [rows] = await coneccion_db.query(sql, [email]);
-
-        if (rows.length === 0) {
-            return res.render("login",{
-                title: "Login",
-                about: "Ingresar email y password",
-                error: "Datos incorrectos"
-            });
-        }
-
-        const user = rows[0];
-        console.table(user);
-
-        const match = await bcrypt.compare(password, user.password);
-        console.log(match);
-
-        if (match) {
-            req.session.user ={
-                id: user.id,
-                nombre: user.name,
-                email: user.email
+        // Nueva sesión al loguearse (evita fijación de sesión).
+        req.session.regenerate(error => {
+            if (error) {
+                console.error("Error al crear la sesión:", error);
+                return renderLogin(res, { error: "No se pudo iniciar sesión", email }, 500);
             }
+            req.session.user = { id: usuario.id, nombre: usuario.nombre, email: usuario.email };
             res.redirect("/dashboard/index");
-            
-        } else{
-            return res.render("login", {
-                title: "login",
-                about: "Ingresar email y password",
-                error: "Contraseña incorrecta"
-            });
-        }
-
+        });
     } catch (error) {
-        console.log(error);
+        console.error("Error en el login:", error);
+        renderLogin(res, { error: "Error interno, probá de nuevo", email }, 500);
     }
-}
+};
 
-
-export const eliminarSession = (req, res) => {
-    req.session.destroy((error) => {
-        if (error) {
-            console.error("Error al eliminar la sesion: ", error);
-            alert("Error al eliminar la sesion: ", error);
-
-            return res.status(500).json({
-                message: "Error al eliminar la sesion"
-            });
-        }
-
+// POST /login/destroy
+export const logout = (req, res) => {
+    req.session.destroy(error => {
+        if (error) console.error("Error al cerrar la sesión:", error);
+        res.clearCookie("connect.sid");
         res.redirect("/login");
-
-    })
-}
+    });
+};

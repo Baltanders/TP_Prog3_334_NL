@@ -1,17 +1,22 @@
 import { Router } from "express";
-import { validateId, validateProduct } from "../middlewares/middlewares.js";
-import { createProduct, getAllProducts, getProductById, modifyProduct, removeProduct } from "../controllers/producto.controllers.js";
+import {
+    validateId, validatePaginacion, validateProductCreate, validateProductUpdate,
+    validateEstado, subirImagenProducto, requireAdminApi
+} from "../middlewares/middlewares.js";
+import {
+    getProducts, getProductById, createProduct, updateProduct, changeProductState, removeProduct
+} from "../controllers/producto.controllers.js";
 
 const router = Router();
 
-router.get("/", getAllProducts);
-
+// Públicas (las usa el front del cliente)
+router.get("/", validatePaginacion, getProducts);
 router.get("/:id", validateId, getProductById);
 
-router.post("/", validateProduct, createProduct);
-
-router.put("/", modifyProduct);
-
-router.delete("/:id", validateId, removeProduct);
+// Solo administrador (back office). requireAdminApi va antes de multer para no guardar archivos sin sesión.
+router.post("/", requireAdminApi, subirImagenProducto, validateProductCreate, createProduct);
+router.put("/:id", requireAdminApi, validateId, subirImagenProducto, validateProductUpdate, updateProduct);
+router.patch("/:id/estado", requireAdminApi, validateId, validateEstado, changeProductState);
+router.delete("/:id", requireAdminApi, validateId, removeProduct); // baja lógica
 
 export default router;

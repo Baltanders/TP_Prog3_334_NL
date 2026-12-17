@@ -1,25 +1,29 @@
 {
   "name": "back",
   "version": "1.0.0",
-  "description": "",
+  "description": "Back del autoservicio FerreAuto: API JSON y back office EJS",
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon index.js"
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "seed": "node src/api/database/seed.js",
+    "seed:reset": "node src/api/database/seed.js --reset"
   },
-  "keywords": [],
-  "author": "",
   "license": "ISC",
   "dependencies": {
     "bcrypt": "^6.0.0",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "ejs": "^6.0.1",
+    "exceljs": "^4.4.0",
     "express": "^5.2.1",
     "express-session": "^1.19.0",
     "multer": "^2.2.0",
     "mysql2": "^3.22.5",
+    "sequelize": "^6.37.7"
+  },
+  "devDependencies": {
     "nodemon": "^3.1.14"
   }
 }

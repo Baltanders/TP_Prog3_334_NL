@@ -1,0 +1,120 @@
+<%- include("partials/head.ejs") %>
+<%- include("partials/nav.ejs") %>
+<%
+    const pesos = n => Number(n).toLocaleString("es-AR", { style: "currency", currency: "ARS" });
+    const fecha = f => new Date(f).toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" });
+    const num = n => Number(n).toLocaleString("es-AR");
+    const dia = d => d.split("-").reverse().join("/");
+%>
+
+<main class="registros">
+    <div class="titulo-dashboard">
+        <h2><%= about %></h2>
+        <div class="acciones-dashboard">
+            <a class="boton" href="/api/surveys/excel">Descargar encuestas (Excel)</a>
+            <a class="boton boton-secundario" href="/api/sales/excel">Descargar ventas (Excel)</a>
+        </div>
+    </div>
+
+    <section>
+        <h3>Los 10 productos más vendidos</h3>
+        <% if (productos.length === 0) { %>
+            <p>Todavía no hay ventas.</p>
+        <% } else { %>
+            <table>
+                <thead><tr><th>#</th><th>Producto</th><th>Categoría</th><th>Unidades</th><th>Ventas</th><th>Recaudado</th></tr></thead>
+                <tbody>
+                <% productos.forEach((p, i) => { %>
+                    <tr>
+                        <td><%= i + 1 %></td>
+                        <td><%= p.nombre %> <% if (!p.activo) { %><small>(inactivo)</small><% } %></td>
+                        <td><%= p.categoria %></td>
+                        <td><%= p.unidades %></td>
+                        <td><%= p.ventas %></td>
+                        <td><%= pesos(p.recaudado) %></td>
+                    </tr>
+                <% }) %>
+                </tbody>
+            </table>
+        <% } %>
+    </section>
+
+    <section>
+        <h3>Las 10 ventas más caras</h3>
+        <% if (ventas.length === 0) { %>
+            <p>Todavía no hay ventas.</p>
+        <% } else { %>
+            <table>
+                <thead><tr><th>#</th><th>Venta</th><th>Cliente</th><th>Fecha</th><th>Total</th></tr></thead>
+                <tbody>
+                <% ventas.forEach((v, i) => { %>
+                    <tr><td><%= i + 1 %></td><td><%= v.id %></td><td><%= v.cliente %></td><td><%= fecha(v.fecha) %></td><td><%= pesos(v.total) %></td></tr>
+                <% }) %>
+                </tbody>
+            </table>
+        <% } %>
+    </section>
+
+    <section>
+        <h3>Inicios de sesión de administradores (últimos <%= logins.length %>)</h3>
+        <% if (logins.length === 0) { %>
+            <p>No hay inicios de sesión registrados.</p>
+        <% } else { %>
+            <table>
+                <thead><tr><th>Fecha</th><th>Email</th><th>Resultado</th><th>IP</th></tr></thead>
+                <tbody>
+                <% logins.forEach(l => { %>
+                    <tr class="<%= l.exitoso ? "" : "fila-fallida" %>">
+                        <td><%= fecha(l.fecha) %></td><td><%= l.email %></td>
+                        <td><%= l.exitoso ? "Correcto" : "Rechazado" %></td><td><%= l.ip || "-" %></td>
+                    </tr>
+                <% }) %>
+                </tbody>
+            </table>
+        <% } %>
+    </section>
+
+    <section>
+        <h3>Ventas por categoría</h3>
+        <table>
+            <thead><tr><th>Categoría</th><th>Unidades</th><th>Recaudado</th><th>% del total</th></tr></thead>
+            <tbody>
+            <% porCategoria.forEach(c => { %>
+                <tr><td><%= c.categoria %></td><td><%= c.unidades %></td><td><%= pesos(c.recaudado) %></td><td><%= num(c.porcentaje) %>%</td></tr>
+            <% }) %>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h3>Ventas por día (últimos 7 días con ventas)</h3>
+        <% if (porDia.length === 0) { %>
+            <p>Todavía no hay ventas.</p>
+        <% } else { %>
+            <table>
+                <thead><tr><th>Día</th><th>Ventas</th><th>Recaudado</th><th>Ticket promedio</th></tr></thead>
+                <tbody>
+                <% porDia.forEach(d => { %>
+                    <tr><td><%= dia(d.dia) %></td><td><%= d.cantidad %></td><td><%= pesos(d.recaudado) %></td><td><%= pesos(d.promedio) %></td></tr>
+                <% }) %>
+                </tbody>
+            </table>
+        <% } %>
+    </section>
+
+    <section>
+        <h3>Encuestas</h3>
+        <table>
+            <thead><tr><th>Respondidas</th><th>Puntuación promedio</th><th>Recomiendan</th></tr></thead>
+            <tbody>
+                <tr>
+                    <td><%= encuestas.cantidad %></td>
+                    <td><%= encuestas.cantidad ? num(encuestas.promedio) + " / 10" : "-" %></td>
+                    <td><%= encuestas.cantidad ? `${encuestas.recomiendan} (${num(encuestas.porcentaje)}%)` : "-" %></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<%- include("partials/footer.ejs") %>
